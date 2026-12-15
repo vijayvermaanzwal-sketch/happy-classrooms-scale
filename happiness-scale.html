@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happiness Scale: Happy Classrooms</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f2f7f8;--card:#ffffff;--ink:#12303d;--muted:#4d6670;--teal:#0f4c5c;--sel:#0f4c5c;--selink:#ffffff;--line:#c5d6db;--amber:#f2b134;--bar:#2a9d8f;--grow:#e76f51;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1d24;--card:#16303b;--ink:#eaf3f5;--muted:#a9c0c7;--teal:#7fd1c7;--sel:#f2b134;--selink:#12303d;--line:#2f4f5c;--bar:#59c2b6;--grow:#ff9a7d}}
+:root[data-theme="dark"]{--bg:#0e1d24;--card:#16303b;--ink:#eaf3f5;--muted:#a9c0c7;--teal:#7fd1c7;--sel:#f2b134;--selink:#12303d;--line:#2f4f5c;--bar:#59c2b6;--grow:#ff9a7d}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,sans-serif;font-size:18px;line-height:1.5}
+main{max-width:640px;margin:0 auto;padding:16px 16px 48px}
+h1{font-size:26px;line-height:1.2;margin:8px 0 6px}
+h2{font-size:22px;margin:0 0 6px;color:var(--teal)}
+p{margin:0 0 12px}
+.muted{color:var(--muted);font-size:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:14px 0}
+.btn{font:inherit;font-weight:700;border:0;border-radius:12px;padding:14px 20px;min-height:48px;cursor:pointer;background:var(--sel);color:var(--selink)}
+.btn.alt{background:transparent;color:var(--teal);border:2px solid var(--teal)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn:focus-visible,input:focus-visible+label,input[type=number]:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q:first-of-type{border-top:0}
+.q b{display:block;margin-bottom:10px;font-weight:400}
+.opts{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts label{display:flex;align-items:center;justify-content:center;min-height:50px;border:2px solid var(--line);border-radius:10px;font-weight:700;font-size:19px;cursor:pointer;background:var(--bg)}
+.opts input:checked+label{background:var(--sel);color:var(--selink);border-color:var(--sel)}
+.hint{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);margin-top:4px}
+.big{font-size:56px;font-weight:700;color:var(--teal);line-height:1}
+.track{position:relative;height:16px;background:var(--line);border-radius:8px;margin:18px 0 6px}
+.track i{position:absolute;top:-6px;width:28px;height:28px;border-radius:50%;background:var(--sel);border:3px solid var(--card);transform:translateX(-50%)}
+.scale{display:flex;justify-content:space-between;font-size:14px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.stats div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.stats span{display:block;font-size:14px;color:var(--muted)}
+.stats strong{font-size:26px;color:var(--teal)}
+input[type=number]{font:inherit;width:120px;min-height:48px;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:6px 6px 6px 14px;font-weight:700}
+.chip button{font:inherit;border:0;background:var(--line);color:var(--ink);border-radius:50%;width:30px;height:30px;cursor:pointer}
+.hide{display:none}
+.warn{color:var(--grow);font-weight:700;min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+
+<section id="intro">
+  <h1>Happiness Scale</h1>
+  <p class="muted">Happy Classrooms: Activity 7, Happiness Index</p>
+  <div class="card">
+    <p>Four quick questions, each rated from 1 to 7. You get your own happiness score straight away.</p>
+    <p class="muted">Nothing you enter is saved or sent anywhere. Close the page and your answers are gone.</p>
+    <div class="row"><button class="btn" id="start">Take the scale</button></div>
+  </div>
+  <div class="card">
+    <h2>Group calculator</h2>
+    <p class="muted">For Handout 7B: one person per group enters every member’s score to get the group total, mean, lowest and highest.</p>
+    <div class="row"><button class="btn alt" id="togroup">Open group calculator</button></div>
+  </div>
+</section>
+
+<section id="quiz" class="hide">
+  <h1>Happiness Scale</h1>
+  <p class="muted">Tap a number from 1 to 7 for each question.</p>
+  <div class="card" id="qs"></div>
+  <p class="warn" id="warn" role="status"></p>
+  <div class="row"><button class="btn alt" id="qback">Back</button><button class="btn" id="score">See my score</button></div>
+</section>
+
+<section id="result" class="hide">
+  <h1>Your happiness score</h1>
+  <div class="card">
+    <p class="muted">Average of your four answers (out of 7)</p>
+    <div class="big" id="avg"></div>
+    <div class="track"><i id="mark"></i></div>
+    <div class="scale"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span></div>
+    <p style="margin-top:14px" id="note"></p>
+    <p class="muted">Write this number on your group sheet (Handout 7B). Scores change from day to day and are for reflection, not a diagnosis.</p>
+  </div>
+  <div class="card">
+    <h2>Reflect</h2>
+    <p>Happiness is a balance: satisfaction about the past, happiness in the present (the most important) and optimism about the future. Which of the three feels strongest for you today?</p>
+    <p class="muted">If you often feel low, please talk to someone you trust or a professional.</p>
+  </div>
+  <div class="row">
+    <button class="btn" id="addmine">Add my score to the group calculator</button>
+    <button class="btn alt" id="retake">Take it again</button>
+  </div>
+</section>
+
+<section id="group" class="hide">
+  <h1>Group calculator</h1>
+  <p class="muted">Handout 7B. Enter each member’s individual score (1 to 7). Decimals are fine.</p>
+  <div class="card">
+    <label for="gin">Member’s score</label>
+    <div class="row" style="margin-top:6px"><input type="number" id="gin" min="1" max="7" step="0.01" inputmode="decimal"><button class="btn" id="gadd">Add</button></div>
+    <p class="warn" id="gwarn" role="status" style="margin-top:8px"></p>
+    <div class="chips" id="chips"></div>
+    <div class="stats">
+      <div><span>Members</span><strong id="gn">0</strong></div>
+      <div><span>Group total</span><strong id="gt">0</strong></div>
+      <div><span>Group mean</span><strong id="gm">–</strong></div>
+      <div><span>Lowest / Highest</span><strong id="gr">–</strong></div>
+    </div>
+    <p class="muted">Group mean = group total ÷ number of members. Copy the four numbers onto the class sheet.</p>
+    <div class="row"><button class="btn alt" id="gclear">Clear all</button></div>
+  </div>
+  <div class="row"><button class="btn alt" id="ghome">Back to start</button></div>
+</section>
+
+<p class="muted" style="margin-top:24px">Questions as given in Handout 7A of the CBSE Happy Classrooms manual.</p>
+</main>
+<script>
+const ITEMS=[
+ {t:"In general, I consider myself",l:"Not very happy",r:"Very happy"},
+ {t:"Compared to most of my peers, I consider myself",l:"Less happy",r:"More happy"},
+ {t:"Some people are generally happy. They enjoy life regardless of what is going on, getting the most out of everything. To what extent does this describe you?",l:"Not at all",r:"A great deal"},
+ {t:"Some people are generally not very happy. Although they are not depressed, they never seem as happy as they might be. To what extent does this describe you?",l:"A great deal",r:"Not at all"}
+];
+let A=[0,0,0,0],G=[],mine=null;
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result","group"].forEach(s=>$(s).classList.toggle("hide",s!==id));window.scrollTo(0,0)}
+function renderQ(){
+ $("qs").innerHTML=ITEMS.map((it,k)=>'<div class="q"><b>'+(k+1)+'. '+it.t+'</b><div class="opts" role="radiogroup" aria-label="Question '+(k+1)+'">'+
+  [1,2,3,4,5,6,7].map(v=>'<input type="radio" name="q'+k+'" id="q'+k+'_'+v+'" value="'+v+'"'+(A[k]===v?' checked':'')+'><label for="q'+k+'_'+v+'">'+v+'</label>').join("")+
+  '</div><div class="hint"><span>1 '+it.l+'</span><span>7 '+it.r+'</span></div></div>').join("");
+ $("qs").querySelectorAll("input").forEach(el=>el.addEventListener("change",()=>{A[+el.name.slice(1)]=+el.value;$("warn").textContent=""}));
+}
+function note(v){
+ if(v>=5.5)return"You rate yourself as quite happy at the moment. Notice what is working for you and keep doing it.";
+ if(v>=4)return"You are somewhere in the middle. Small habits, such as gratitude and time with people you value, can lift this.";
+ return"Your score is on the lower side today. Be gentle with yourself, and reflect on what could help you feel better.";
+}
+function fmt(n){return(Math.round(n*100)/100).toString()}
+function results(){
+ const v=A.reduce((a,b)=>a+b,0)/4;mine=Math.round(v*100)/100;
+ $("avg").textContent=fmt(mine);
+ $("mark").style.left=((v-1)/6*100)+"%";
+ $("note").textContent=note(v);show("result");
+}
+function renderG(){
+ $("chips").innerHTML=G.map((v,i)=>'<span class="chip">'+fmt(v)+'<button data-i="'+i+'" aria-label="Remove score '+fmt(v)+'">×</button></span>').join("");
+ const n=G.length,t=G.reduce((a,b)=>a+b,0);
+ $("gn").textContent=n;$("gt").textContent=n?fmt(t):"0";
+ $("gm").textContent=n?fmt(t/n):"–";
+ $("gr").textContent=n?fmt(Math.min(...G))+" / "+fmt(Math.max(...G)):"–";
+}
+$("start").onclick=()=>{A=[0,0,0,0];renderQ();show("quiz")};
+$("togroup").onclick=()=>{renderG();show("group")};
+$("qback").onclick=()=>show("intro");
+$("score").onclick=()=>{if(A.every(v=>v>0))results();else $("warn").textContent="Please answer all 4 questions."};
+$("retake").onclick=()=>{A=[0,0,0,0];renderQ();show("quiz")};
+$("addmine").onclick=()=>{if(mine!==null){G.push(mine);mine=null}renderG();show("group")};
+$("ghome").onclick=()=>show("intro");
+function addG(){
+ const v=parseFloat($("gin").value);
+ if(isNaN(v)||v<1||v>7){$("gwarn").textContent="Enter a score between 1 and 7.";return}
+ $("gwarn").textContent="";G.push(Math.round(v*100)/100);$("gin").value="";renderG();$("gin").focus();
+}
+$("gadd").onclick=addG;
+$("gin").addEventListener("keydown",e=>{if(e.key==="Enter")addG()});
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){G.splice(+b.dataset.i,1);renderG()}});
+$("gclear").onclick=()=>{G=[];renderG()};
+</script>
+</body>
+</html>
